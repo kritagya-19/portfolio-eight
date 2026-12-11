@@ -91,14 +91,14 @@ const brandLogos = [
 
 export default function ClientTrustMarquee() {
   return (
-    <div
+    <section
       aria-label="Trusted clients"
-      className="relative z-30 w-full max-w-[1400px] mx-auto pt-8 sm:pt-12 md:pt-14"
+      className="relative z-30 w-full bg-[#050505] py-10 sm:py-14 px-6 sm:px-10 md:px-16"
     >
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-[1400px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 lg:gap-12"
       >
@@ -167,6 +167,6 @@ export default function ClientTrustMarquee() {
           </motion.div>
         </div>
       </motion.div>
-    </div>
+    </section>
   )
 }

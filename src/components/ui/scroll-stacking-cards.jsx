@@ -12,35 +12,31 @@ import { cn } from '../../lib/utils'
 
 export const DEFAULT_PROJECTS = [
   {
-    name: 'Aura Studio',
-    summary: 'Brand identity, motion system, and interactive showcase for a modern design studio.',
-    url: 'https://aurastudio.design',
-    image:
-      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=85',
+    name: 'Kalm Float',
+    summary: 'Packaging design and botanical art direction for a sparkling herbal wellness drink.',
+    url: 'https://kalmfloat.design',
+    image: '/projects/project-1.jpg',
     accent: '#F59E0B',
   },
   {
-    name: 'Velora Commerce',
-    summary: 'High-conversion headless storefront with tactile product storytelling and smooth transitions.',
-    url: 'https://veloracommerce.com',
-    image:
-      'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=85',
+    name: 'Bella Viita',
+    summary: 'Luxury fragrance bottle design, typography, and sculptural product campaign.',
+    url: 'https://bellaviita.studio',
+    image: '/projects/project-2.jpg',
     accent: '#F59E0B',
   },
   {
-    name: 'Nakalang Analytics',
-    summary: 'Real-time product telemetry dashboard and structured design system for SaaS teams.',
-    url: 'https://nakalang.io',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85',
+    name: 'Edoii Fragrance',
+    summary: 'Minimalist glass packaging and coastal visual identity for a modern scent house.',
+    url: 'https://edoii.co',
+    image: '/projects/project-3.jpg',
     accent: '#F59E0B',
   },
   {
-    name: 'Sense Editorial',
-    summary: 'Digital flagship and editorial publishing platform crafted for visual storytellers.',
-    url: 'https://senseeditorial.co',
-    image:
-      'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1600&q=85',
+    name: 'Lost Cherry',
+    summary: 'Editorial campaign direction and rich botanical product visuals for luxury perfumery.',
+    url: 'https://lostcherry.design',
+    image: '/projects/project-4.jpg',
     accent: '#F59E0B',
   },
 ]

@@ -1,13 +1,11 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { motion } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const MANIFESTO =
-  'I turn complex brand ideas into structured visual identities and intuitive digital experiences that feel effortless from the first scroll.'
+  'I turn complex brand ideas into structured visual identities and intuitive digital experiences that feel effortless from the first scroll. Every color, layout, and interaction is built with intention to hold attention and guide users toward action.'
 
 const STATS = [
   { value: '99+', label: 'Happy Clients' },
@@ -56,25 +54,9 @@ export default function PhilosophySection() {
 
         gsap.fromTo(
           cardRef.current,
-          { y: 32 },
+          { y: 24 },
           {
             y: -16,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.6,
-            },
-          },
-        )
-
-        gsap.fromTo(
-          portraitRef.current,
-          { y: 20, scale: 0.97 },
-          {
-            y: -20,
-            scale: 1.02,
             ease: 'none',
             scrollTrigger: {
               trigger: section,
@@ -89,15 +71,16 @@ export default function PhilosophySection() {
         if (words?.length) {
           gsap.fromTo(
             words,
-            { opacity: 0.22 },
+            { opacity: 0.18, y: 10 },
             {
               opacity: 1,
+              y: 0,
               stagger: 0.06,
               ease: 'none',
               scrollTrigger: {
                 trigger: manifestoRef.current,
-                start: 'top 82%',
-                end: 'bottom 52%',
+                start: 'top 84%',
+                end: 'bottom 48%',
                 scrub: 0.5,
               },
             },
@@ -149,33 +132,33 @@ export default function PhilosophySection() {
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Left: Clean Amber Portrait Card */}
+          {/* Left: Full-bleed Parallax Portrait Card */}
           <div className="lg:col-span-5">
             <div
               ref={cardRef}
-              className="relative overflow-hidden rounded-3xl bg-[#F59E0B] pt-10 px-6 shadow-[0_28px_80px_rgba(245,158,11,0.16)] will-change-transform"
+              className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b0d] shadow-[0_24px_60px_rgba(0,0,0,0.6)] will-change-transform"
             >
               <img
                 ref={portraitRef}
-                src="/hero.png"
+                src="/about.jpg"
                 alt="Trishna portrait"
                 loading="lazy"
-                className="relative z-10 mx-auto w-[250px] sm:w-[310px] h-auto object-contain select-none will-change-transform"
+                className="block w-full h-auto object-cover select-none"
                 draggable={false}
               />
             </div>
           </div>
 
-          {/* Right: Structured Manifesto, Stats & CTAs */}
-          <div className="lg:col-span-7 space-y-8 sm:space-y-10">
+          {/* Right: Uncluttered Manifesto + Minimal Stats */}
+          <div className="lg:col-span-7 space-y-10 sm:space-y-12">
             <p
               ref={manifestoRef}
-              className="text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold leading-[1.3] tracking-[-0.015em] text-white"
+              className="max-w-[680px] text-2xl sm:text-3xl lg:text-[2.5rem] font-semibold leading-[1.26] tracking-[-0.015em] text-white"
             >
               {MANIFESTO.split(' ').map((word, idx) => (
                 <span
                   key={idx}
-                  className="manifesto-word inline-block mr-[0.26em] will-change-[opacity]"
+                  className="manifesto-word inline-block mr-[0.26em] will-change-[opacity,transform]"
                 >
                   {word}
                 </span>
@@ -188,35 +171,14 @@ export default function PhilosophySection() {
             >
               {STATS.map((stat) => (
                 <div key={stat.label} className="stat-item">
-                  <div className="font-display font-black text-3xl sm:text-5xl text-[#F59E0B] leading-none">
+                  <div className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-[#F59E0B] leading-none">
                     {stat.value}
                   </div>
-                  <div className="mt-2 text-xs sm:text-sm text-white/60 font-medium">
+                  <div className="mt-2 text-xs sm:text-sm text-white/55 font-medium">
                     {stat.label}
                   </div>
                 </div>
               ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <motion.a
-                href="mailto:hello@trishna.design"
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                className="group inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-8 py-4 text-sm sm:text-base font-semibold text-[#050505] shadow-[0_0_28px_rgba(245,158,11,0.3)] transition-colors"
-              >
-                <span>Start a project</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </motion.a>
-
-              <motion.a
-                href="#work"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center rounded-full border border-white/15 hover:border-[#F59E0B]/50 bg-white/[0.03] px-7 py-4 text-sm sm:text-base font-medium text-white/85 hover:text-white transition-colors"
-              >
-                View selected work
-              </motion.a>
             </div>
           </div>
         </div>
