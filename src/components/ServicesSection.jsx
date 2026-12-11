@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUpRight, Plus, Minus } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -12,66 +12,37 @@ const SERVICES = [
     number: '01',
     title: 'Design Strategy',
     scope: 'Research · Positioning',
-    description:
-      'Before a single pixel is placed, I map your audience, product goals, and market edge so every design decision is rooted in clarity.',
-    deliverables: [
-      'Product & Brand Audit',
-      'User Journey & Flows',
-      'Information Architecture',
-    ],
+    summary:
+      'Mapping audience, positioning, and user flows before a single pixel is placed.',
   },
   {
     id: 'brand-identity',
     number: '02',
     title: 'Brand Identity',
     scope: 'Visual Systems · Craft',
-    description:
-      'Distinctive visual languages—typography, color systems, and art direction—built to make your brand unmistakable across every touchpoint.',
-    deliverables: [
-      'Logo & Mark System',
-      'Typography & Color Palette',
-      'Brand Guidelines',
-    ],
+    summary:
+      'Distinctive logos, typography, and color systems built to stay unforgettable.',
   },
   {
     id: 'ui-ux-design',
     number: '03',
     title: 'UI/UX Design',
     scope: 'Interfaces · Systems',
-    description:
-      'High-craft interfaces and scalable component libraries designed for effortless usability, clear hierarchy, and tactile interaction.',
-    deliverables: [
-      'Wireframes & Prototyping',
-      'Scalable Design Systems',
-      'Interaction Design',
-    ],
+    summary:
+      'Intuitive interfaces and scalable component systems focused on clarity and usability.',
   },
   {
     id: 'digital-design',
     number: '04',
     title: 'Digital Design',
     scope: 'Web · Kinetic Motion',
-    description:
-      'Flagship websites and digital launches engineered with expressive typography, GSAP choreography, and responsive precision.',
-    deliverables: [
-      'Flagship Web Experiences',
-      'GSAP & Motion Direction',
-      'Launch Campaign Visuals',
-    ],
+    summary:
+      'Flagship websites and launches engineered with expressive motion and precision.',
   },
 ]
 
-const TOOLS = [
-  'Figma',
-  'Photoshop',
-  'Illustrator',
-  'Framer',
-  'GSAP',
-  'React',
-]
-
 export default function ServicesSection() {
-  const [openIndex, setOpenIndex] = useState(0)
+  const [activeIndex, setActiveIndex] = useState(0)
   const sectionRef = useRef(null)
   const headingRef = useRef(null)
   const listRef = useRef(null)
@@ -100,17 +71,37 @@ export default function ServicesSection() {
           },
         )
 
-        const rows = listRef.current?.querySelectorAll('.service-row')
-        if (rows?.length) {
+        const lines = listRef.current?.querySelectorAll('.service-line')
+        const titles = listRef.current?.querySelectorAll('.service-title-inner')
+
+        if (lines?.length) {
           gsap.fromTo(
-            rows,
-            { y: 30, opacity: 0 },
+            lines,
+            { scaleX: 0 },
             {
-              y: 0,
-              opacity: 1,
-              stagger: 0.09,
-              duration: 0.7,
-              ease: 'power3.out',
+              scaleX: 1,
+              transformOrigin: 'left center',
+              stagger: 0.08,
+              duration: 0.85,
+              ease: 'expo.out',
+              scrollTrigger: {
+                trigger: listRef.current,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        if (titles?.length) {
+          gsap.fromTo(
+            titles,
+            { yPercent: 105 },
+            {
+              yPercent: 0,
+              stagger: 0.08,
+              duration: 0.8,
+              ease: 'expo.out',
               scrollTrigger: {
                 trigger: listRef.current,
                 start: 'top 82%',
@@ -132,140 +123,138 @@ export default function ServicesSection() {
       id="services"
       ref={sectionRef}
       aria-label="Services"
-      className="relative w-full bg-[#050505] text-white py-20 sm:py-28 px-6 sm:px-10 md:px-16 overflow-hidden"
+      className="relative w-full bg-[#050505] text-white py-20 sm:py-24 px-6 sm:px-10 md:px-16 overflow-hidden"
     >
       <div className="max-w-[1400px] mx-auto">
-        {/* Top Editorial Heading */}
-        <div
+        <h2
           ref={headingRef}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16"
+          className="font-display font-black uppercase text-5xl sm:text-7xl lg:text-[5.25rem] leading-[0.9] tracking-[-0.02em] mb-10 sm:mb-14"
         >
-          <h2 className="font-display font-black uppercase text-5xl sm:text-7xl lg:text-[5.25rem] leading-[0.9] tracking-[-0.02em]">
-            What I help
-            <br />
-            you to <span className="text-[#F59E0B]">Shape.</span>
-          </h2>
+          What I help
+          <br />
+          you to <span className="text-[#F59E0B]">Shape.</span>
+        </h2>
 
-          <p className="text-sm sm:text-base text-white/55 max-w-xs leading-relaxed">
-            Four focused disciplines to take a brand from raw idea to memorable
-            digital flagship.
-          </p>
-        </div>
+        <div ref={listRef} className="relative">
+          <div className="service-line h-px w-full bg-white/15" />
 
-        {/* Architectural Typographic Accordion List */}
-        <div ref={listRef} className="border-t border-white/15">
           {SERVICES.map((service, idx) => {
-            const isOpen = openIndex === idx
+            const isActive = activeIndex === idx
             return (
               <div
                 key={service.id}
-                className={`service-row border-b transition-colors duration-300 ${
-                  isOpen ? 'border-[#F59E0B]/50' : 'border-white/15'
-                }`}
+                onMouseEnter={() => setActiveIndex(idx)}
+                className="relative"
               >
+                {/* Sliding amber wash behind active row */}
+                {isActive && (
+                  <motion.div
+                    layoutId="service-active-wash"
+                    transition={{
+                      type: 'spring',
+                      stiffness: 340,
+                      damping: 32,
+                    }}
+                    className="pointer-events-none absolute inset-0 bg-[#F59E0B]/[0.06]"
+                  />
+                )}
+
                 <button
                   type="button"
-                  onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                  aria-expanded={isOpen}
-                  className="group w-full py-6 sm:py-8 flex items-center justify-between gap-6 text-left cursor-pointer"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-expanded={isActive}
+                  className="relative z-10 w-full py-5 sm:py-7 px-2 sm:px-4 flex items-center justify-between gap-6 text-left cursor-pointer"
                 >
                   <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
                     <span
                       className={`font-display font-black text-xl sm:text-2xl tracking-wider transition-colors duration-300 ${
-                        isOpen
-                          ? 'text-[#F59E0B]'
-                          : 'text-white/30 group-hover:text-[#F59E0B]/80'
+                        isActive ? 'text-[#F59E0B]' : 'text-white/30'
                       }`}
                     >
                       {service.number}
                     </span>
 
-                    <h3
-                      className={`font-display font-black uppercase text-3xl sm:text-5xl lg:text-[4.25rem] leading-[0.92] tracking-[-0.02em] transition-all duration-300 group-hover:translate-x-2 ${
-                        isOpen
-                          ? 'text-[#F59E0B]'
-                          : 'text-white group-hover:text-white'
-                      }`}
-                    >
-                      {service.title}
-                    </h3>
+                    <div className="overflow-hidden">
+                      <motion.h3
+                        animate={{ x: isActive ? 10 : 0 }}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 360,
+                          damping: 28,
+                        }}
+                        className={`service-title-inner font-display font-black uppercase text-3xl sm:text-5xl lg:text-[4.25rem] leading-[0.94] tracking-[-0.02em] transition-colors duration-300 ${
+                          isActive ? 'text-[#F59E0B]' : 'text-white'
+                        }`}
+                      >
+                        {service.title}
+                      </motion.h3>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-5 shrink-0">
-                    <span className="hidden md:inline-block text-xs uppercase tracking-[0.18em] text-white/45 font-medium">
+                    <span
+                      className={`hidden md:inline-block text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-300 ${
+                        isActive ? 'text-white/80' : 'text-white/40'
+                      }`}
+                    >
                       {service.scope}
                     </span>
 
-                    <span
-                      className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border transition-all duration-300 ${
-                        isOpen
+                    <motion.span
+                      animate={{
+                        rotate: isActive ? 45 : 0,
+                        scale: isActive ? 1.05 : 1,
+                      }}
+                      transition={{
+                        type: 'spring',
+                        stiffness: 380,
+                        damping: 24,
+                      }}
+                      className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border transition-colors duration-300 ${
+                        isActive
                           ? 'bg-[#F59E0B] border-[#F59E0B] text-[#050505]'
-                          : 'border-white/20 text-white/70 group-hover:border-[#F59E0B] group-hover:text-[#F59E0B]'
+                          : 'border-white/20 text-white/65'
                       }`}
                     >
-                      {isOpen ? (
-                        <Minus className="h-4 w-4" strokeWidth={2.2} />
-                      ) : (
-                        <Plus className="h-4 w-4" strokeWidth={2.2} />
-                      )}
-                    </span>
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
+                    </motion.span>
                   </div>
                 </button>
 
                 <AnimatePresence initial={false}>
-                  {isOpen && (
+                  {isActive && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
+                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                      className="relative z-10 overflow-hidden"
                     >
-                      <div className="pb-8 sm:pb-10 pl-0 sm:pl-14 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-end">
-                        <p className="md:col-span-6 text-sm sm:text-base text-white/75 leading-relaxed max-w-xl">
-                          {service.description}
+                      <div className="pb-6 sm:pb-8 px-2 sm:px-4 sm:pl-16 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p className="text-sm sm:text-base text-white/75 max-w-xl">
+                          {service.summary}
                         </p>
 
-                        <ul className="md:col-span-4 space-y-1.5 text-xs sm:text-sm text-white/80">
-                          {service.deliverables.map((item) => (
-                            <li key={item} className="flex items-center gap-2.5">
-                              <span className="h-px w-3 bg-[#F59E0B]" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-
-                        <div className="md:col-span-2 flex md:justify-end">
-                          <a
-                            href="#contact"
-                            className="group/cta inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F59E0B] hover:text-[#FBBF24] transition-colors"
-                          >
-                            <span>Discuss</span>
-                            <ArrowUpRight className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
-                          </a>
-                        </div>
+                        <a
+                          href="#contact"
+                          className="group/cta inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F59E0B] hover:text-[#FBBF24] shrink-0 transition-colors"
+                        >
+                          <span>Book a call</span>
+                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+                        </a>
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
+
+                <div
+                  className={`service-line h-px w-full transition-colors duration-300 ${
+                    isActive ? 'bg-[#F59E0B]/45' : 'bg-white/15'
+                  }`}
+                />
               </div>
             )
           })}
-        </div>
-
-        {/* Clean Architectural Tool Strip */}
-        <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-[0.18em] text-white/40">
-          <span>Tools I work with</span>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/65">
-            {TOOLS.map((tool) => (
-              <span
-                key={tool}
-                className="hover:text-[#F59E0B] transition-colors select-none"
-              >
-                {tool}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </section>
